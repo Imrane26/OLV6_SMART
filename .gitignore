@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+.env.*
+*.pyc
+*.tif
+*.tiff
+*.shp
+*.shx
+*.dbf
+*.npz
+*.pt
+*.onnx
+*.sqlite3
+.DS_Store
+Thumbs.db

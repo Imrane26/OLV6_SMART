@@ -1,0 +1,1502 @@
+[
+  {
+    "tree_id": "OLEA-SETTAT-001",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.584035798491317,
+    "y": 33.02458705835059,
+    "spad": 82.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-001",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.584035798491317,
+    "y": 33.02458705835059,
+    "spad": 77.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-002",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5839208229355135,
+    "y": 33.024483504207616,
+    "spad": 120.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-002",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5839208229355135,
+    "y": 33.024483504207616,
+    "spad": 83.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-003",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.58380127881458,
+    "y": 33.02438756433986,
+    "spad": 87.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-003",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.58380127881458,
+    "y": 33.02438756433986,
+    "spad": 81.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-004",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583688587541342,
+    "y": 33.02429238589963,
+    "spad": 126.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-004",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583688587541342,
+    "y": 33.02429238589963,
+    "spad": 83.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-005",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583965747159304,
+    "y": 33.02405938907794,
+    "spad": 109.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-005",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583965747159304,
+    "y": 33.02405938907794,
+    "spad": 83.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-006",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583850010175979,
+    "y": 33.023963449210186,
+    "spad": 107.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-006",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583850010175979,
+    "y": 33.023963449210186,
+    "spad": 83.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-007",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583736557475221,
+    "y": 33.02387055505252,
+    "spad": 87.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-007",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583736557475221,
+    "y": 33.02387055505252,
+    "spad": 93.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-008",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583616251926764,
+    "y": 33.02377309232971,
+    "spad": 95.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-008",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583616251926764,
+    "y": 33.02377309232971,
+    "spad": 76.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-009",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583906355812598,
+    "y": 33.02353019695023,
+    "spad": 91.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-009",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583906355812598,
+    "y": 33.02353019695023,
+    "spad": 88.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-010",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583777674561402,
+    "y": 33.023433495654956,
+    "spad": 80.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-010",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583777674561402,
+    "y": 33.023433495654956,
+    "spad": 79.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-011",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583661176150555,
+    "y": 33.02333374864959,
+    "spad": 89.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-011",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583661176150555,
+    "y": 33.02333374864959,
+    "spad": 89.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-012",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5835363020369675,
+    "y": 33.02323095593414,
+    "spad": 86.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-012",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5835363020369675,
+    "y": 33.02323095593414,
+    "spad": 77.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-013",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583825644495279,
+    "y": 33.02300024339502,
+    "spad": 84.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-013",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583825644495279,
+    "y": 33.02300024339502,
+    "spad": 91.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-014",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583690110396386,
+    "y": 33.02290734923734,
+    "spad": 66.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-014",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583690110396386,
+    "y": 33.02290734923734,
+    "spad": 69.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-015",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583560667717668,
+    "y": 33.02279694224667,
+    "spad": 76.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-015",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583560667717668,
+    "y": 33.02279694224667,
+    "spad": 84.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-016",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5830230998872254,
+    "y": 33.0228357750503,
+    "spad": 94.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-016",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5830230998872254,
+    "y": 33.0228357750503,
+    "spad": 76.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-017",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.58316320255125,
+    "y": 33.02293628348318,
+    "spad": 91.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-017",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.58316320255125,
+    "y": 33.02293628348318,
+    "spad": 87.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-018",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583287315237316,
+    "y": 33.02303374620598,
+    "spad": 70.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-018",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583287315237316,
+    "y": 33.02303374620598,
+    "spad": 82.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-019",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583377925112418,
+    "y": 33.023574359746505,
+    "spad": 75.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-019",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583377925112418,
+    "y": 33.023574359746505,
+    "spad": 75.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-020",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583443407879299,
+    "y": 33.024098983309074,
+    "spad": 77.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-020",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583443407879299,
+    "y": 33.024098983309074,
+    "spad": 86.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-021",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583533256326879,
+    "y": 33.02463045971935,
+    "spad": 78.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-021",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583533256326879,
+    "y": 33.02463045971935,
+    "spad": 92.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-022",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5834076207857715,
+    "y": 33.02452995128647,
+    "spad": 78.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-022",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5834076207857715,
+    "y": 33.02452995128647,
+    "spad": 80.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-023",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583330716606063,
+    "y": 33.024005327723906,
+    "spad": 81.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-023",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583330716606063,
+    "y": 33.024005327723906,
+    "spad": 78.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-024",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583261426701572,
+    "y": 33.02347080560355,
+    "spad": 78.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-024",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583261426701572,
+    "y": 33.02347080560355,
+    "spad": 86.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-025",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583135791160463,
+    "y": 33.02337715001836,
+    "spad": 75.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-025",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583135791160463,
+    "y": 33.02337715001836,
+    "spad": 83.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-026",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583208888202563,
+    "y": 33.02390253500844,
+    "spad": 78.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-026",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583208888202563,
+    "y": 33.02390253500844,
+    "spad": 76.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-027",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583286553809794,
+    "y": 33.024429442853574,
+    "spad": 110.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-027",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583286553809794,
+    "y": 33.024429442853574,
+    "spad": 78.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-028",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5830063484817485,
+    "y": 33.02327511873044,
+    "spad": 94.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-028",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5830063484817485,
+    "y": 33.02327511873044,
+    "spad": 96.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-029",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583088582654112,
+    "y": 33.0238065951407,
+    "spad": 93.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-029",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583088582654112,
+    "y": 33.0238065951407,
+    "spad": 81.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-030",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583170816826473,
+    "y": 33.02433654869591,
+    "spad": 79.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-030",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583170816826473,
+    "y": 33.02433654869591,
+    "spad": 78.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-031",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.583007871336794,
+    "y": 33.02467614537066,
+    "spad": 89.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-031",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.583007871336794,
+    "y": 33.02467614537066,
+    "spad": 82.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-032",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582931728584607,
+    "y": 33.02414619181545,
+    "spad": 83.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-032",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582931728584607,
+    "y": 33.02414619181545,
+    "spad": 85.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-033",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582840357281982,
+    "y": 33.023605578274925,
+    "spad": 79.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-033",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582840357281982,
+    "y": 33.023605578274925,
+    "spad": 93.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-034",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5827566002545765,
+    "y": 33.023071056154585,
+    "spad": 106.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-034",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5827566002545765,
+    "y": 33.023071056154585,
+    "spad": 86.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-035",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582621066155685,
+    "y": 33.02297663914187,
+    "spad": 87.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-035",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582621066155685,
+    "y": 33.02297663914187,
+    "spad": 82.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-036",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582715483168396,
+    "y": 33.02351420697231,
+    "spad": 76.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-036",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582715483168396,
+    "y": 33.02351420697231,
+    "spad": 88.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-037",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582803808760932,
+    "y": 33.02404111481744,
+    "spad": 72.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-037",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582803808760932,
+    "y": 33.02404111481744,
+    "spad": 96.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-038",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582892134353469,
+    "y": 33.02458477406805,
+    "spad": 83.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-038",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582892134353469,
+    "y": 33.02458477406805,
+    "spad": 97.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-039",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.58277030594997,
+    "y": 33.02448121992508,
+    "spad": 92.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-039",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.58277030594997,
+    "y": 33.02448121992508,
+    "spad": 100.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-040",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582678934647347,
+    "y": 33.023940606384556,
+    "spad": 81.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-040",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582678934647347,
+    "y": 33.023940606384556,
+    "spad": 83.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-041",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582587563344722,
+    "y": 33.0234197899596,
+    "spad": 90.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-041",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582587563344722,
+    "y": 33.0234197899596,
+    "spad": 77.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-042",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582493146332011,
+    "y": 33.02287917641908,
+    "spad": 112.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-042",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582493146332011,
+    "y": 33.02287917641908,
+    "spad": 73.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-043",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582459643521049,
+    "y": 33.02331623581663,
+    "spad": 74.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-043",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582459643521049,
+    "y": 33.02331623581663,
+    "spad": 81.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-044",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582558629098893,
+    "y": 33.02385380364706,
+    "spad": 80.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-044",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582558629098893,
+    "y": 33.02385380364706,
+    "spad": 80.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-045",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582646954691428,
+    "y": 33.024379188637155,
+    "spad": 77.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-045",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582646954691428,
+    "y": 33.024379188637155,
+    "spad": 72.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-046",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582484009201749,
+    "y": 33.02472487673208,
+    "spad": 76.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-046",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582484009201749,
+    "y": 33.02472487673208,
+    "spad": 93.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-047",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582403297884431,
+    "y": 33.02418121748147,
+    "spad": 77.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-047",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582403297884431,
+    "y": 33.02418121748147,
+    "spad": 72.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-048",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5823119265818075,
+    "y": 33.02367258389686,
+    "spad": 80.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-048",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5823119265818075,
+    "y": 33.02367258389686,
+    "spad": 96.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-049",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5822144638590085,
+    "y": 33.02312435608111,
+    "spad": 84.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-049",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5822144638590085,
+    "y": 33.02312435608111,
+    "spad": 87.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-050",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582088066890379,
+    "y": 33.02302537050327,
+    "spad": 74.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-050",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582088066890379,
+    "y": 33.02302537050327,
+    "spad": 78.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-051",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582180961048047,
+    "y": 33.02357816688414,
+    "spad": 76.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-051",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582180961048047,
+    "y": 33.02357816688414,
+    "spad": 83.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-052",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582273855205715,
+    "y": 33.02408680046875,
+    "spad": 76.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-052",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582273855205715,
+    "y": 33.02408680046875,
+    "spad": 81.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-053",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582360657943208,
+    "y": 33.02462741400928,
+    "spad": 80.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-053",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582360657943208,
+    "y": 33.02462741400928,
+    "spad": 89.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-054",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582238829539709,
+    "y": 33.02452842843144,
+    "spad": 64.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-054",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582238829539709,
+    "y": 33.02452842843144,
+    "spad": 78.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-055",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582148981092129,
+    "y": 33.023990860601,
+    "spad": 80.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-055",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582148981092129,
+    "y": 33.023990860601,
+    "spad": 89.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-056",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5820621783546365,
+    "y": 33.02347765845126,
+    "spad": 86.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-056",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5820621783546365,
+    "y": 33.02347765845126,
+    "spad": 81.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-057",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581958624211663,
+    "y": 33.02293247634561,
+    "spad": 74.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-057",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581958624211663,
+    "y": 33.02293247634561,
+    "spad": 87.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-058",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581928167110789,
+    "y": 33.02338019572847,
+    "spad": 77.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-058",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581928167110789,
+    "y": 33.02338019572847,
+    "spad": 104.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-059",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.582021061268456,
+    "y": 33.023897966443336,
+    "spad": 81.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-059",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.582021061268456,
+    "y": 33.023897966443336,
+    "spad": 99.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-060",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.5821154782811675,
+    "y": 33.02443857998386,
+    "spad": 96.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-060",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.5821154782811675,
+    "y": 33.02443857998386,
+    "spad": 73.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-061",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581976137044665,
+    "y": 33.02478198379623,
+    "spad": 78.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-061",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581976137044665,
+    "y": 33.02478198379623,
+    "spad": 84.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-062",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581876770753062,
+    "y": 33.02423489812177,
+    "spad": 102.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-062",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581876770753062,
+    "y": 33.02423489812177,
+    "spad": 72.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-063",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581772835896327,
+    "y": 33.023718650261955,
+    "spad": 64.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-063",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581772835896327,
+    "y": 33.023718650261955,
+    "spad": 83.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-064",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581679180311137,
+    "y": 33.023182986000315,
+    "spad": 60.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-064",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581679180311137,
+    "y": 33.023182986000315,
+    "spad": 78.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-065",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.58155011834618,
+    "y": 33.02309047255641,
+    "spad": 84.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-065",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.58155011834618,
+    "y": 33.02309047255641,
+    "spad": 82.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-066",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581648342496501,
+    "y": 33.02363070538318,
+    "spad": 107.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-066",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581648342496501,
+    "y": 33.02363070538318,
+    "spad": 87.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-067",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581740855940408,
+    "y": 33.02414010039531,
+    "spad": 82.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-067",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581740855940408,
+    "y": 33.02414010039531,
+    "spad": 86.8,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-068",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581840222232014,
+    "y": 33.024676906798234,
+    "spad": 76.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-068",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581840222232014,
+    "y": 33.024676906798234,
+    "spad": 76.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-069",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581708875984491,
+    "y": 33.02456954551765,
+    "spad": 82.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-069",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581708875984491,
+    "y": 33.02456954551765,
+    "spad": 89.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-070",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581616362540585,
+    "y": 33.02404416052756,
+    "spad": 80.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-070",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581616362540585,
+    "y": 33.02404416052756,
+    "spad": 88.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-071",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581522706955394,
+    "y": 33.02353248123286,
+    "spad": 68.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-071",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581522706955394,
+    "y": 33.02353248123286,
+    "spad": 85.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-072",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581415345674811,
+    "y": 33.022976258428145,
+    "spad": 77.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-072",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581415345674811,
+    "y": 33.022976258428145,
+    "spad": 82.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-073",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581385650001458,
+    "y": 33.023437683506394,
+    "spad": 78.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-073",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581385650001458,
+    "y": 33.023437683506394,
+    "spad": 93.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-074",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581470168456385,
+    "y": 33.023904819291054,
+    "spad": 71.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-074",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581470168456385,
+    "y": 33.023904819291054,
+    "spad": 82.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-075",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-02",
+    "x": -7.581576387595686,
+    "y": 33.024469037084764,
+    "spad": 66.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-SETTAT-075",
+    "parcelId": "OLEA-SETTAT",
+    "date": "2023-10-27",
+    "x": -7.581576387595686,
+    "y": 33.024469037084764,
+    "spad": 86.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  }
+]

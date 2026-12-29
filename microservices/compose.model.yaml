@@ -1,0 +1,11 @@
+services:
+  change-detection-worker:
+    environment:
+      SIAMESE_ONNX: /models/siamese.onnx
+    volumes:
+      - type: bind
+        source: ./models/siamese.onnx
+        target: /models/siamese.onnx
+        read_only: true
+        bind:
+          create_host_path: false

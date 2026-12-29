@@ -1,0 +1,52 @@
+name: OLV6 CI/CD
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      CI_IMAGE_PREFIX: olv6-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      RELEASE_TAG: ${{ github.sha }}
+    defaults:
+      run:
+        working-directory: microservices
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer Trivy
+        if: vars.REQUIRE_TRIVY == 'true'
+        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          version: v0.68.2
+      - name: Tests, build et intégration
+        env:
+          REQUIRE_TRIVY: ${{ vars.REQUIRE_TRIVY }}
+        run: bash ci/pipeline.sh verify
+      - name: Conserver les SBOM
+        if: always() && vars.REQUIRE_TRIVY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: microservices/ci-artifacts/*.json
+          if-no-files-found: warn
+      - name: Publier les images validées
+        if: github.event_name == 'push' && vars.ENABLE_IMAGE_PUBLISH == 'true'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export IMAGE_NAMESPACE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          bash ci/pipeline.sh publish

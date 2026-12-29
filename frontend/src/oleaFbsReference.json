@@ -1,0 +1,242 @@
+[
+  {
+    "tree_id": "OLEA-FBS-001",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840764381829546,
+    "y": 32.43371871243682,
+    "spad": 77.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-002",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840695853352577,
+    "y": 32.43357937120032,
+    "spad": 96.3,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-003",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840687858363598,
+    "y": 32.43346858349589,
+    "spad": 71.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-004",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.8405964870609735,
+    "y": 32.43335665365017,
+    "spad": 67.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-005",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840675294809487,
+    "y": 32.43313736252387,
+    "spad": 76.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-006",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840846616001907,
+    "y": 32.43312822539361,
+    "spad": 67.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-007",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.840967682977884,
+    "y": 32.433082539742294,
+    "spad": 67.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-008",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841119587768497,
+    "y": 32.433114519698215,
+    "spad": 67.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-009",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.84132403105812,
+    "y": 32.43295804634246,
+    "spad": 64.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-010",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841249791874738,
+    "y": 32.432808425834416,
+    "spad": 75.6,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-011",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841234944038061,
+    "y": 32.432696495988694,
+    "spad": 67.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-012",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.8411332934638915,
+    "y": 32.43259256113196,
+    "spad": 81.7,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-013",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.84121438549497,
+    "y": 32.43237327000566,
+    "spad": 77.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-014",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841387990969956,
+    "y": 32.43235613788642,
+    "spad": 76.0,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-015",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.8415010629569535,
+    "y": 32.43231502080024,
+    "spad": 75.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-016",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.8416621048778286,
+    "y": 32.432348142897446,
+    "spad": 76.2,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-017",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841867690308734,
+    "y": 32.43218710097657,
+    "spad": 77.1,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-018",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841795735407918,
+    "y": 32.43204547545751,
+    "spad": 91.4,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-019",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841787740418938,
+    "y": 32.431932403470505,
+    "spad": 66.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-020",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841691800551183,
+    "y": 32.43182732647249,
+    "spad": 83.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-021",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841777461147392,
+    "y": 32.43160689320491,
+    "spad": 83.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-022",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.841951066622378,
+    "y": 32.43159661393336,
+    "spad": 86.9,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-023",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.842069849315789,
+    "y": 32.43155092828205,
+    "spad": 74.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  },
+  {
+    "tree_id": "OLEA-FBS-024",
+    "parcelId": "OLEA-FBS",
+    "date": "2023-10-05",
+    "x": -6.842224038388967,
+    "y": 32.431582908237964,
+    "spad": 86.5,
+    "crs": "EPSG:4326",
+    "source": "https://doi.org/10.5281/zenodo.10920137"
+  }
+]

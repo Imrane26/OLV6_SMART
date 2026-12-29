@@ -1,0 +1,66 @@
+# Run the integration stack without reserving host ports.
+services:
+  auth-service:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-java:local
+    environment:
+      AUTH_BOOTSTRAP_USER: ci-admin
+      AUTH_BOOTSTRAP_PASSWORD: ci-only-password-olv6
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx384m"
+  tree-tracking-service:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-java:local
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx384m"
+  change-analysis-service:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-java:local
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx384m"
+  decline-risk-service:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-java:local
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx384m"
+  field-inspection-service:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-java:local
+    environment:
+      JAVA_TOOL_OPTIONS: "-XX:ActiveProcessorCount=2 -Xms64m -Xmx384m"
+  change-detection-worker:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-worker:local
+  mesh-init:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-mesh:local
+  rabbitmq:
+    ports: !reset []
+    # CI data is disposable. Start with a fresh filesystem so the official
+    # entrypoint can set ownership before dropping to the rabbitmq user.
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/rabbitmq
+    user: "0:0"
+    environment:
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2 +A 4"
+    # Check the AMQP listener without starting a second Erlang VM.
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5672"]
+      start_period: 60s
+      interval: 10s
+      timeout: 5s
+      retries: 30
+  api-gateway:
+    ports: !reset []
+  prometheus:
+    ports: !reset []
+  grafana:
+    ports: !reset []
+  alertmanager:
+    ports: !reset []
+  ci-check:
+    image: ${CI_IMAGE_PREFIX:-olv6-ci}-check:local
+    build:
+      context: .
+      dockerfile: ci/Dockerfile.check
+    profiles: [ci]
+    working_dir: /workspace
+    environment:
+      SERVICE_HOST: api-gateway
+      OLV6_TEST_USERNAME: ci-admin
+      OLV6_TEST_PASSWORD: ci-only-password-olv6
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: ["python", "ci/check.py"]

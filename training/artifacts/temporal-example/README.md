@@ -1,0 +1,1 @@
+Avant : recadrage du JPEG DJI_0387.JPG d’OliveTreeCrownsDb. Après : modification artificielle des couleurs du même recadrage. Ces fichiers illustrent le fonctionnement et ne représentent pas deux dates observées.

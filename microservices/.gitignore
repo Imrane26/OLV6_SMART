@@ -1,0 +1,10 @@
+**/target/
+**/__pycache__/
+*.pyc
+.venv/
+**/data/
+*.onnx
+!models/siamese-demo.onnx
+!models/siamese-demo.pt
+ci-artifacts/
+build.log

@@ -1,0 +1,472 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "OLV-6 — change",
+    "version": "1.0.0",
+    "description": "API de suivi temporel des oliviers."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/tree-changes/jobs": {
+      "post": {
+        "summary": "Analyser les changements",
+        "operationId": "post__api_tree_changes_jobs",
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrée invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Worker indisponible"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeInput"
+              },
+              "example": {
+                "parcelId": "P1",
+                "dateFrom": "2024-01-01",
+                "dateTo": "2025-01-01",
+                "trees": [
+                  {
+                    "tree_id": "T1",
+                    "indicators": {
+                      "crown_loss": 0.8
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tree-changes/jobs/{id}": {
+      "get": {
+        "summary": "Consulter un job",
+        "operationId": "get__api_tree_changes_jobs_id",
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Entrée invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "État du service",
+        "operationId": "get__health",
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tree-changes/async-jobs": {
+      "post": {
+        "summary": "Soumettre une analyse asynchrone",
+        "operationId": "enqueueChangeJob",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeInput"
+              },
+              "example": {
+                "parcelId": "P1",
+                "dateFrom": "2024-01-01",
+                "dateTo": "2025-01-01",
+                "trees": [
+                  {
+                    "tree_id": "T1",
+                    "indicators": {
+                      "crown_loss": 0.8
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Tâche enregistrée en attente de traitement"
+          },
+          "422": {
+            "description": "Entrée invalide"
+          }
+        }
+      }
+    },
+    "/api/tree-changes/async-jobs/{id}": {
+      "get": {
+        "summary": "Consulter le résultat asynchrone",
+        "operationId": "getAsyncChangeJob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "État et résultat de la tâche"
+          },
+          "404": {
+            "description": "Tâche introuvable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      },
+      "ObservationInput": {
+        "type": "object",
+        "properties": {
+          "parcelId": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "parcelId",
+          "date",
+          "x",
+          "y"
+        ]
+      },
+      "CorrespondenceInput": {
+        "type": "object",
+        "properties": {
+          "parcelId": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxDistance": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "default": 3
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          }
+        },
+        "required": [
+          "parcelId",
+          "date",
+          "observations"
+        ]
+      },
+      "Indicators": {
+        "type": "object",
+        "properties": {
+          "crown_loss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "vigor_loss": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "image_distance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "TreeChange": {
+        "type": "object",
+        "properties": {
+          "tree_id": {
+            "type": "string"
+          },
+          "indicators": {
+            "$ref": "#/components/schemas/Indicators"
+          },
+          "imageBefore": {
+            "type": "string",
+            "format": "byte"
+          },
+          "imageAfter": {
+            "type": "string",
+            "format": "byte"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "tree_id"
+        ]
+      },
+      "ChangeInput": {
+        "type": "object",
+        "properties": {
+          "parcelId": {
+            "type": "string"
+          },
+          "dateFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "dateTo": {
+            "type": "string",
+            "format": "date"
+          },
+          "trees": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TreeChange"
+            }
+          }
+        },
+        "required": [
+          "parcelId",
+          "dateFrom",
+          "dateTo",
+          "trees"
+        ]
+      },
+      "RiskInput": {
+        "type": "object",
+        "properties": {
+          "tree_id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "indicators": {
+            "$ref": "#/components/schemas/Indicators"
+          },
+          "threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.6
+          },
+          "persistence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 2
+          },
+          "seasonal": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "tree_id",
+          "date",
+          "indicators"
+        ]
+      },
+      "InspectionInput": {
+        "type": "object",
+        "properties": {
+          "tree_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "itinerary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "tree_ids"
+        ]
+      },
+      "ConfirmationInput": {
+        "type": "object",
+        "properties": {
+          "tree_id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "sain",
+              "stresse",
+              "mort"
+            ]
+          },
+          "photos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tree_id",
+          "date",
+          "label"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

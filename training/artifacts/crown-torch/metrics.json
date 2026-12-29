@@ -1,0 +1,48 @@
+{
+  "task": "RGB crown patch classification",
+  "split": "GPS center split with 120 m buffer; footprints not verified",
+  "accuracy": 0.9170506912442397,
+  "precision": 0.983957219251337,
+  "recall": 0.847926267281106,
+  "tp": 184,
+  "fp": 3,
+  "tn": 214,
+  "fn": 33,
+  "train_images": [
+    "DJI_0364.JPG",
+    "DJI_0365.JPG",
+    "DJI_0366.JPG",
+    "DJI_0367.JPG",
+    "DJI_0368.JPG",
+    "DJI_0406.JPG",
+    "DJI_0407.JPG",
+    "DJI_0408.JPG",
+    "DJI_0409.JPG"
+  ],
+  "validation_images": [
+    "DJI_0387.JPG",
+    "DJI_0388.JPG",
+    "DJI_0389.JPG",
+    "DJI_0390.JPG",
+    "DJI_0391.JPG",
+    "DJI_0392.JPG",
+    "DJI_0393.JPG",
+    "DJI_0394.JPG",
+    "DJI_0395.JPG",
+    "DJI_0396.JPG"
+  ],
+  "loss": [
+    0.6941028209903356,
+    0.68659394888012,
+    0.6780559864190533,
+    0.6702497301199247,
+    0.6610732497766499,
+    0.6497718621702755,
+    0.6375644615544077,
+    0.6228454681613561,
+    0.6096909785514597,
+    0.589861681699143,
+    0.5716590718235202,
+    0.5592863126788907
+  ]
+}

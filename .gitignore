@@ -1,6 +1,8 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+.venv-training/
+training/.wheel-check/
 .env
 .env.*
 *.pyc
@@ -13,5 +15,13 @@ __pycache__/
 *.pt
 *.onnx
 *.sqlite3
+build.log
 .DS_Store
 Thumbs.db
+
+# Données sources et fichiers propres au poste de travail
+data/olea-pred/source/
+training/artifacts/oqds-local-demo/*.jpg
+training/artifacts/temporal-example/*.jpg
+.vscode/
+hs_err_pid*.log

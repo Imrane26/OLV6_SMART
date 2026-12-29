@@ -1,0 +1,13 @@
+# Separate the local release from the development stack.
+services:
+  api-gateway:
+    ports: !override
+      - "127.0.0.1:18080:8080"
+  rabbitmq:
+    ports: !reset []
+  prometheus:
+    profiles: [monitoring]
+  grafana:
+    profiles: [monitoring]
+  alertmanager:
+    profiles: [monitoring]

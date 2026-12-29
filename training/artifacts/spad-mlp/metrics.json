@@ -1,0 +1,10 @@
+{
+  "task": "SPAD regression, two dates; not image-based or disease diagnosis",
+  "input": "SPAD (02/10/2023)",
+  "target": "SPAD (27/10/2023)",
+  "trees": 75,
+  "validation": "5-fold cross-validation by tree within one sheet",
+  "mlp_mae": 6.199019515147987,
+  "persistence_mae": 11.356,
+  "limitations": "One dataset; no independent orchard validation or health labels."
+}

@@ -1,0 +1,9 @@
+**/target
+**/__pycache__
+**/data
+.git
+.venv
+build.log
+.env
+.env.*
+models

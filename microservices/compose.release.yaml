@@ -1,0 +1,23 @@
+# Use only images produced by the publication stage.
+services:
+  auth-service:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/java:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  tree-tracking-service:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/java:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  change-analysis-service:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/java:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  decline-risk-service:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/java:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  field-inspection-service:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/java:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  change-detection-worker:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/worker:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always
+  mesh-init:
+    image: ${IMAGE_NAMESPACE:?Set IMAGE_NAMESPACE}/mesh:${RELEASE_TAG:?Set RELEASE_TAG}
+    pull_policy: always

@@ -1,0 +1,4 @@
+[
+  {"targets": ["node-exporter:9100"], "labels": {"exporter": "node"}},
+  {"targets": ["cadvisor:8080"], "labels": {"exporter": "cadvisor"}}
+]

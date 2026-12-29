@@ -1,0 +1,4 @@
+FROM python:3.11-slim
+WORKDIR /workspace
+COPY validate_services.py test_swagger.py test_async_flow.py jwt_test_client.py test_auth_flow.py ./
+COPY ci/check.py ci/wait_ready.py ./ci/

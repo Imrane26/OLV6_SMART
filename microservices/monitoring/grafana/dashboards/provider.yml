@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: OLV6
+    orgId: 1
+    folder: OLV6
+    type: file
+    disableDeletion: true
+    options:
+      path: /var/lib/grafana/dashboards

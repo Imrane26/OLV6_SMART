@@ -1,0 +1,23 @@
+groups:
+  - name: olv6-services
+    rules:
+      - alert: ServiceMetricsUnavailable
+        expr: up{job=~"spring-.*|worker|gateway"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Métriques indisponibles pour {{ $labels.job }}"
+      - alert: SpringHighErrorRate
+        expr: |
+          sum by (job) (rate(http_server_requests_seconds_count{job=~"spring-.*",status=~"5.."}[5m]))
+          / clamp_min(sum by (job) (rate(http_server_requests_seconds_count{job=~"spring-.*"}[5m])), 0.001) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taux d’erreur élevé pour {{ $labels.job }}"
+  - name: olv6-recording
+    rules:
+      - record: olv6:http_requests:rate5m
+        expr: sum by (job) (rate(http_server_requests_seconds_count{job=~"spring-.*"}[5m]))

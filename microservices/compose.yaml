@@ -1,0 +1,209 @@
+services:
+  auth-service:
+    image: olv6-java-services:local
+    pull_policy: never
+    environment:
+      SERVICE_KIND: auth
+      PORT: 18006
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:h2:file:/data/auth
+      AUTH_KEY_FILE: /data/jwt-private.pk8
+      AUTH_BOOTSTRAP_USER: ${AUTH_BOOTSTRAP_USER:-admin}
+      AUTH_BOOTSTRAP_PASSWORD: ${AUTH_BOOTSTRAP_PASSWORD:-}
+    volumes: ["auth-data:/data"]
+    networks: [default, auth-private]
+  tree-tracking-service:
+    image: olv6-java-services:local
+    build: ./spring-boot
+    environment:
+      SERVICE_KIND: tracking
+      PORT: 18001
+      SERVER_ADDRESS: 127.0.0.1
+      DB_URL: jdbc:h2:file:/data/olv6
+    volumes: ["tracking-data:/data"]
+  change-analysis-service:
+    image: olv6-java-services:local
+    pull_policy: never
+    environment:
+      SERVICE_KIND: change
+      PORT: 18002
+      SERVER_ADDRESS: 127.0.0.1
+      DB_URL: jdbc:h2:file:/data/olv6
+      WORKER_URL: http://127.0.0.1:15005
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: olv6
+      RABBITMQ_PASSWORD: olv6-local
+    volumes: ["change-data:/data"]
+    depends_on: [change-detection-worker]
+  decline-risk-service:
+    image: olv6-java-services:local
+    pull_policy: never
+    environment:
+      SERVICE_KIND: risk
+      PORT: 18003
+      SERVER_ADDRESS: 127.0.0.1
+      DB_URL: jdbc:h2:file:/data/olv6
+    volumes: ["risk-data:/data"]
+  field-inspection-service:
+    image: olv6-java-services:local
+    pull_policy: never
+    environment:
+      SERVICE_KIND: inspection
+      PORT: 18004
+      SERVER_ADDRESS: 127.0.0.1
+      DB_URL: jdbc:h2:file:/data/olv6
+    volumes: ["inspection-data:/data"]
+  change-detection-worker:
+    build:
+      context: .
+      dockerfile: worker.Dockerfile
+    command: ["uvicorn", "services.worker_app:app", "--host", "127.0.0.1", "--port", "18005"]
+    environment:
+      RABBITMQ_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: olv6
+      RABBITMQ_PASSWORD: olv6-local
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: olv6
+      RABBITMQ_DEFAULT_PASS: olv6-local
+    ports: ["127.0.0.1:15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes: ["rabbitmq-data:/var/lib/rabbitmq"]
+  mesh-init:
+    build: ./mesh
+    image: olv6-mesh-init:local
+    volumes:
+      - mesh-config:/config
+      - mesh-tracking:/certs/tracking
+      - mesh-change:/certs/change
+      - mesh-risk:/certs/risk
+      - mesh-inspection:/certs/inspection
+      - mesh-worker:/certs/worker
+      - mesh-gateway:/certs/gateway
+      - mesh-prometheus:/certs/prometheus
+  tracking-proxy:
+    image: envoyproxy/envoy:v1.31.2
+    network_mode: service:tree-tracking-service
+    command: ["-c", "/config/tracking.json", "--log-level", "warning"]
+    volumes: ["mesh-config:/config:ro", "mesh-tracking:/certs:ro"]
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+      tree-tracking-service: {condition: service_started}
+  change-proxy:
+    image: envoyproxy/envoy:v1.31.2
+    network_mode: service:change-analysis-service
+    command: ["-c", "/config/change.json", "--log-level", "warning"]
+    volumes: ["mesh-config:/config:ro", "mesh-change:/certs:ro"]
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+      change-analysis-service: {condition: service_started}
+  risk-proxy:
+    image: envoyproxy/envoy:v1.31.2
+    network_mode: service:decline-risk-service
+    command: ["-c", "/config/risk.json", "--log-level", "warning"]
+    volumes: ["mesh-config:/config:ro", "mesh-risk:/certs:ro"]
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+      decline-risk-service: {condition: service_started}
+  inspection-proxy:
+    image: envoyproxy/envoy:v1.31.2
+    network_mode: service:field-inspection-service
+    command: ["-c", "/config/inspection.json", "--log-level", "warning"]
+    volumes: ["mesh-config:/config:ro", "mesh-inspection:/certs:ro"]
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+      field-inspection-service: {condition: service_started}
+  worker-proxy:
+    image: envoyproxy/envoy:v1.31.2
+    network_mode: service:change-detection-worker
+    command: ["-c", "/config/worker.json", "--log-level", "warning"]
+    volumes: ["mesh-config:/config:ro", "mesh-worker:/certs:ro"]
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+      change-detection-worker: {condition: service_started}
+  api-gateway:
+    image: envoyproxy/envoy:v1.31.2
+    command: ["-c", "/config/gateway.json", "--log-level", "warning"]
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8001:8001"
+      - "127.0.0.1:8002:8002"
+      - "127.0.0.1:8003:8003"
+      - "127.0.0.1:8004:8004"
+      - "127.0.0.1:8005:8005"
+    volumes: ["mesh-config:/config:ro", "mesh-gateway:/certs:ro"]
+    networks: [default, auth-private]
+    depends_on:
+      auth-service: {condition: service_started}
+      mesh-init: {condition: service_completed_successfully}
+      tracking-proxy: {condition: service_started}
+      change-proxy: {condition: service_started}
+      risk-proxy: {condition: service_started}
+      inspection-proxy: {condition: service_started}
+      worker-proxy: {condition: service_started}
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
+      - ./monitoring/targets/host.json:/etc/prometheus/targets/host.json:ro
+      - mesh-prometheus:/certs:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      mesh-init: {condition: service_completed_successfully}
+  grafana:
+    image: grafana/grafana:11.4.0
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-olv6-local}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command: ["--config.file=/etc/alertmanager/alertmanager.yml"]
+    ports: ["127.0.0.1:9093:9093"]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+volumes:
+  auth-data:
+  tracking-data:
+  change-data:
+  risk-data:
+  inspection-data:
+  rabbitmq-data:
+  mesh-config:
+  mesh-tracking:
+  mesh-change:
+  mesh-risk:
+  mesh-inspection:
+  mesh-worker:
+  mesh-gateway:
+  mesh-prometheus:
+  prometheus-data:
+  grafana-data:
+  alertmanager-data:
+networks:
+  auth-private:
+    internal: true

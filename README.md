@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/branding/olv6-banner.png" width="550" alt="OLV6 — Observatoire des oliveraies">
+  <img src="docs/branding/olv6-banner.png" width="550" alt="OLV6 — Olive Grove Observatory">
 </p>
 
-<h1 align="center">OLV6 — Observatoire des oliveraies</h1>
+<h1 align="center">OLV6 — Olive Grove Observatory</h1>
 
 <p align="center">
-  <b>Plateforme de suivi temporel du dépérissement des oliviers par intelligence artificielle et microservices.</b>
+  <b>A platform for monitoring olive tree decline over time using artificial intelligence and microservices.</b>
 </p>
 
 <p align="center">
@@ -16,42 +16,42 @@
   <img src="https://img.shields.io/badge/PyTorch-Deep_Learning-EE4C2C" alt="PyTorch">
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED" alt="Docker Compose">
   <img src="https://img.shields.io/badge/RabbitMQ-Messaging-FF6600" alt="RabbitMQ">
-  <img src="https://img.shields.io/badge/S%C3%A9curit%C3%A9-JWT-6C47FF" alt="JWT">
+  <img src="https://img.shields.io/badge/Security-JWT-6C47FF" alt="JWT">
   <img src="https://img.shields.io/badge/CI%2FCD-Jenkins%20%7C%20GitHub_Actions-555555" alt="CI/CD">
 </p>
 
 <p align="center">
-  <a href="#apercu">Aperçu</a> ·
+  <a href="#apercu">Overview</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#interfaces">Captures</a> ·
+  <a href="#interfaces">Screenshots</a> ·
   <a href="#deep-learning">Deep Learning</a> ·
-  <a href="#demarrage">Démarrage</a> ·
+  <a href="#demarrage">Getting started</a> ·
   <a href="#validation">Validation</a>
 </p>
 
 ---
 
 <a name="apercu"></a>
-## 🌿 Aperçu en 30 secondes
+## 🌿 Overview in 30 seconds
 
-OLV6 aide à suivre l’évolution des oliviers à partir d’observations datées. La plateforme rapproche les observations d’un même arbre, compare des images ou des séries et présente les risques à examiner sur le terrain.
+OLV6 tracks olive tree changes using dated observations. The platform matches observations of the same tree, compares images or time series, and presents risks for field review.
 
-- **Agriculteur** — consulte les parcelles qui lui sont affectées, les analyses, les risques et les inspections.
-- **Agronome** — enregistre les observations, lance les analyses, évalue les risques et valide les constats de terrain.
-- **Administrateur** — gère les comptes et les affectations de parcelles.
+- **Farmer** — views assigned plots, analyses, risks, and inspections.
+- **Agronomist** — records observations, runs analyses, assesses risks, and validates field findings.
+- **Administrator** — manages accounts and plot assignments.
 
-Un score de risque aide à prioriser une inspection. Il ne constitue pas à lui seul un diagnostic de dépérissement.
+A risk score helps prioritize inspections. On its own, it does not establish a diagnosis of tree decline.
 
 ---
 
-## 📊 Résultats clés
+## 📊 Key results
 
-| Expérience | Résultat | Portée |
+| Experiment | Result | Scope |
 |---|---|---|
-| Classification de fenêtres de couronne RGB | Exactitude de 0,899 | Séparation spatiale par centres GPS avec marge de 120 m ; emprises à vérifier. |
-| Prédiction SPAD par perceptron | MAE de 6,20 contre 11,36 pour la persistance | Validation croisée en 5 groupes sur 75 arbres d’une seule série. |
+| RGB crown window classification | Accuracy of 0.899 | Spatial split by GPS centers with a 120 m buffer; image footprints still need verification. |
+| SPAD prediction with a perceptron | MAE of 6.20 versus 11.36 for persistence | Five-fold cross-validation on 75 trees from a single series. |
 
-Ces résultats proviennent d’expériences locales. Ils ne démontrent pas une détection clinique ou agronomique validée du dépérissement. Voir les métriques dans [training/artifacts](training/artifacts/).
+These results come from local experiments. They do not establish clinically or agronomically validated detection of decline. See the metrics in [training/artifacts](training/artifacts/).
 
 ---
 
@@ -59,61 +59,61 @@ Ces résultats proviennent d’expériences locales. Ils ne démontrent pas une 
 ## 🏛️ Architecture
 
 <p align="center">
-  <img src="article/figures/figure-1-architecture.png" width="900" alt="Architecture des microservices OLV6">
+  <img src="article/figures/figure-1-architecture.png" width="900" alt="OLV6 microservice architecture">
 </p>
 
-| Composant | Rôle |
+| Component | Role |
 |---|---|
-| Interface React | Cartes, suivi des arbres, analyses, risques et inspections |
-| API Gateway Envoy | Routage des requêtes et contrôle des accès JWT |
-| Authentification | Comptes, rôles et affectations des parcelles |
-| Suivi des arbres | Identités, observations et correspondances spatiales |
-| Analyse des changements | Comparaisons et historique des résultats |
-| Évaluation des risques | Scores et suivi de leur persistance |
-| Inspection terrain | Missions et constats agronomiques |
-| Worker Python | Recalage des images et comparaison, avec inférence ONNX si configurée |
-| RabbitMQ | Échanges asynchrones |
-| H2 | Stockage persistant des services Java |
+| React interface | Maps, tree tracking, analyses, risks, and inspections |
+| Envoy API Gateway | Request routing and JWT access control |
+| Authentication | Accounts, roles, and plot assignments |
+| Tree tracking | Identities, observations, and spatial matching |
+| Change analysis | Comparisons and result history |
+| Risk assessment | Scores and persistence tracking |
+| Field inspection | Tasks and agronomic findings |
+| Python worker | Image alignment and comparison, with ONNX inference when configured |
+| RabbitMQ | Asynchronous messaging |
+| H2 | Persistent storage for Java services |
 
 ---
 
-## ⚙️ Fonctionnement
+## ⚙️ How it works
 
-La comparaison transmet deux images datées au service d’analyse, qui sollicite le worker Python et enregistre le résultat.
+The comparison sends two dated images to the analysis service, which calls the Python worker and stores the result.
 
 <p align="center">
-  <img src="article/figures/diagramme%20seq%20comparaisons%20images.png" width="850" alt="Séquence de comparaison des images">
+  <img src="article/figures/diagramme%20seq%20comparaisons%20images.png" width="850" alt="Image comparison sequence">
 </p>
 
-La validation d’une inspection conserve le constat et met à jour le statut de la mission.
+Validating an inspection stores the finding and updates the task status.
 
 <p align="center">
-  <img src="article/figures/diag%20seq%20Validation%20d%E2%80%99une%20inspection.png" width="700" alt="Séquence de validation d’une inspection">
+  <img src="article/figures/diag%20seq%20Validation%20d%E2%80%99une%20inspection.png" width="700" alt="Inspection validation sequence">
 </p>
 
 ---
 
 <a name="interfaces"></a>
-## 🖼️ Captures d’écran
+## 🖼️ Screenshots
 
-### Vue d’ensemble
+### Overview
 
 <p align="center">
-  <img src="docs/captures/vue-ensemble.png" width="900" alt="Vue d’ensemble et carte des arbres">
+  <img src="docs/captures/vue-ensemble.png" width="900" alt="Overview and tree map">
 </p>
 
-### Parcelles et analyses
+### Plots and analyses
 
 <p align="center">
-  <img src="docs/captures/parcelles.png" width="700" alt="Parcelles">
+  <img src="docs/captures/parcelles.png" width="700" alt="Plots">
   <img src="docs/captures/analyses.png" width="700" alt="Analyses">
 </p>
 
 <details>
-<summary>Risques, inspections et administration</summary>
+<summary>Risks, inspections, and administration</summary>
 
-#### Risques
-<img src="docs/captures/risques.png" width="850" alt="Risques">
+#### Risks
+<img src="docs/captures/risques.png" width="850" alt="Risks">
 
 #### Inspections
 <img src="docs/captures/inspections.png" width="850" alt="Inspections">
@@ -121,8 +121,8 @@ La validation d’une inspection conserve le constat et met à jour le statut de
 #### Administration
 <img src="docs/captures/administration.png" width="850" alt="Administration">
 
-#### Création de compte
-<img src="docs/captures/creation-compte.png" width="850" alt="Création de compte">
+#### Account creation
+<img src="docs/captures/creation-compte.png" width="850" alt="Account creation">
 
 </details>
 
@@ -131,42 +131,42 @@ La validation d’une inspection conserve le constat et met à jour le statut de
 <a name="deep-learning"></a>
 ## 🧠 Deep Learning
 
-| Approche | Données et usage |
+| Approach | Data and use |
 |---|---|
-| CNN de couronnes | Classification de fenêtres RGB sur OliveTreeCrownsDb |
-| Réseau siamois | Expérience de comparaison d’images ; le modèle de démonstration utilise des changements simulés |
-| Perceptron SPAD | Prédiction entre deux dates sur des mesures de terrain |
-| Méthodes temporelles | Comparaison exploratoire de seuil NDVI, CUSUM et forêt d’isolation |
+| Crown CNN | RGB window classification on OliveTreeCrownsDb |
+| Siamese network | Image comparison experiment; the demonstration model uses simulated changes |
+| SPAD perceptron | Prediction between two dates using field measurements |
+| Temporal methods | Exploratory comparison of NDVI threshold, CUSUM, and Isolation Forest |
 
-Les expériences d’entraînement sont décrites dans [training/README.md](training/README.md). Le [notebook](notebook/OLV6_Deep_Learning.ipynb) contient les expériences de télédétection et de séries temporelles.
+Training experiments are described in [training/README.md](training/README.md). The [notebook](notebook/OLV6_Deep_Learning.ipynb) contains remote sensing and time series experiments.
 
-Le worker peut utiliser un modèle ONNX compatible. Sans modèle configuré, il utilise une comparaison de référence. Les modèles locaux et les seuils demandent une validation sur des vergers indépendants.
+The worker can use a compatible ONNX model. Without a configured model, it uses a baseline comparison. Local models and thresholds require validation on independent orchards.
 
 ---
 
 <a name="demarrage"></a>
-## 🚀 Démarrage rapide
+## 🚀 Quick start
 
-### Prérequis
+### Prerequisites
 
-- Docker Desktop avec Docker Compose
-- Node.js et npm pour l’interface
-- Python 3 pour les scripts de validation
+- Docker Desktop with Docker Compose
+- Node.js and npm for the interface
+- Python 3 for validation scripts
 
-### 1. Démarrer les services
+### 1. Start the services
 
-Depuis la racine du dépôt, créer un fichier local `microservices/.env` avec un mot de passe d’amorçage administrateur d’au moins 12 caractères et de 72 octets maximum. Ne pas publier ce fichier.
+From the repository root, create a local `microservices/.env` file with an initial administrator password of at least 12 characters and at most 72 bytes. Do not publish this file.
 
 ```powershell
 cd microservices
 docker compose up --build -d
 ```
 
-Au premier démarrage, renseigner `AUTH_BOOTSTRAP_USER` et `AUTH_BOOTSTRAP_PASSWORD` dans le fichier local ou dans l’environnement. Le compte initial est créé uniquement si la base est vide.
+On first startup, set `AUTH_BOOTSTRAP_USER` and `AUTH_BOOTSTRAP_PASSWORD` in the local file or environment. The initial account is created only when the database is empty.
 
-### 2. Démarrer l’interface
+### 2. Start the interface
 
-Dans un second terminal, depuis la racine du dépôt
+In a second terminal, from the repository root
 
 ```powershell
 cd frontend
@@ -174,75 +174,75 @@ npm install
 npm run dev
 ```
 
-Ouvrir l’adresse affichée par Vite, généralement http://127.0.0.1:5173. Se connecter avec le compte administrateur initial.
+Open the address shown by Vite, usually http://127.0.0.1:5173. Sign in with the initial administrator account.
 
-Le fond satellite est facultatif. Copier `frontend/.env.example` vers `frontend/.env.local` et renseigner une clé ArcGIS limitée aux origines autorisées.
+The satellite basemap is optional. Copy `frontend/.env.example` to `frontend/.env.local` and set an ArcGIS key restricted to authorized origins.
 
-### 3. Vérifier les services
+### 3. Check the services
 
 ```powershell
 cd microservices
 python validate_services.py --ready
 ```
 
-Le montage ONNX est facultatif et nécessite un fichier compatible à `microservices/models/siamese.onnx`. Pour l’utiliser, lancer `docker compose -f compose.yaml -f compose.model.yaml up --build -d` depuis `microservices`.
+The ONNX mount is optional and requires a compatible file at `microservices/models/siamese.onnx`. To use it, run `docker compose -f compose.yaml -f compose.model.yaml up --build -d` from `microservices`.
 
 ---
 
 ## 🔌 API
 
-| Service | Port local | Fonction |
+| Service | Local port | Function |
 |---|---:|---|
-| Suivi des arbres | 8001 | Observations et correspondances |
-| Analyse | 8002 | Comparaisons et historique |
-| Risques | 8003 | Scores et historique |
-| Inspection | 8004 | Missions et confirmations |
-| Worker Python | 8005 | Analyse des images et séries |
-| API Gateway | 8080 | Accès de la plateforme |
+| Tree tracking | 8001 | Observations and matching |
+| Analysis | 8002 | Comparisons and history |
+| Risks | 8003 | Scores and history |
+| Inspection | 8004 | Tasks and confirmations |
+| Python worker | 8005 | Image and time series analysis |
+| API Gateway | 8080 | Platform access |
 
-Les routes métier sont protégées par JWT. Consulter [les contrats des services](microservices/README.md) et [le guide d’authentification](microservices/AUTH_JWT.md).
+Business routes are protected by JWT. See [service contracts](microservices/README.md) and the [authentication guide](microservices/AUTH_JWT.md).
 
 ---
 
-## 🔐 Sécurité et résilience
+## 🔐 Security and resilience
 
-Les mots de passe sont hachés avec BCrypt. Le service d’authentification émet des JWT RS256. Les droits de l’agriculteur sont limités aux parcelles affectées.
+Passwords are hashed with BCrypt. The authentication service issues RS256 JWTs. Farmers can access only their assigned plots.
 
-La plateforme comprend des contrôles de disponibilité, de la journalisation des requêtes et une supervision Prometheus/Grafana. La configuration locale suppose un réseau de confiance. Un déploiement public exige notamment HTTPS et une gestion adaptée des secrets.
+The platform includes availability checks, request logging, and Prometheus/Grafana monitoring. The local configuration assumes a trusted network. Public deployment requires HTTPS and appropriate secret management.
 
 ---
 
 <a name="validation"></a>
-## ✅ Validation et tests
+## ✅ Validation and tests
 
-Depuis `microservices`
+From `microservices`
 
 ```powershell
 python ci/verify.py
 ```
 
-Ce script lance les vérifications et une pile Docker isolée. Il crée puis supprime les ressources de cette pile de test.
+This script runs checks and an isolated Docker stack. It creates and then removes the resources of that test stack.
 
-Le dépôt contient également un [Jenkinsfile](Jenkinsfile) et un [workflow GitHub Actions](.github/workflows/ci-cd.yml). La publication d’images depuis GitHub Actions est optionnelle et dépend de la variable `ENABLE_IMAGE_PUBLISH`.
+The repository also includes a [Jenkinsfile](Jenkinsfile) and a [GitHub Actions workflow](.github/workflows/ci-cd.yml). Publishing images from GitHub Actions is optional and depends on the variable `ENABLE_IMAGE_PUBLISH`.
 
 ---
 
-## 📁 Structure du dépôt
+## 📁 Repository structure
 
 ```text
 OLV6/
-├── .github/workflows/       # Validation GitHub Actions
-├── article/                # Article et figures
-├── data/                   # Données locales et préparation
+├── .github/workflows/       # GitHub Actions validation
+├── article/                # Article and figures
+├── data/                   # Local data and preparation
 ├── docs/
 │   ├── branding/           # Logo OLV6
-│   └── captures/           # Captures de l’interface
-├── frontend/               # Application React et TypeScript
-├── jenkins/                # Configuration Jenkins
-├── microservices/          # Services Java, worker Python et Docker
-├── notebook/               # Expériences de Deep Learning
-├── presentation/           # Supports de soutenance
-├── training/               # Scripts et résultats expérimentaux
+│   └── captures/           # Interface screenshots
+├── frontend/               # React and TypeScript application
+├── jenkins/                # Jenkins configuration
+├── microservices/          # Java services, Python worker, and Docker
+├── notebook/               # Deep learning experiments
+├── presentation/           # Presentation materials
+├── training/               # Scripts and experimental results
 ├── compose.jenkins.yaml
 ├── Jenkinsfile
 └── README.md
@@ -250,25 +250,25 @@ OLV6/
 
 ---
 
-## 📚 Documentation et données
+## 📚 Documentation and data
 
 - [Article OLV6](article/Article_OLV6.pdf)
-- [Diagramme de classes](article/figures/diagramme%20de%20classe.png)
-- [Diagramme de cas d’utilisation](article/figures/diagramme%20use%20case.png)
-- [Guide des microservices](microservices/README.md)
-- [Guide du frontend](frontend/README.md)
-- [Expériences et limites](training/README.md)
+- [Class diagram](article/figures/diagramme%20de%20classe.png)
+- [Use case diagram](article/figures/diagramme%20use%20case.png)
+- [Microservices guide](microservices/README.md)
+- [Frontend guide](frontend/README.md)
+- [Experiments and limitations](training/README.md)
 
-Sources des données utilisées localement
+Sources of locally used data
 
-- OQDS — [publication et attribution](https://doi.org/10.1016/j.dib.2025.111615).
-- OLEA-PRED — [jeu de données et conditions d’utilisation](https://doi.org/10.5281/zenodo.10920137).
+- OQDS — [Publication and attribution](https://doi.org/10.1016/j.dib.2025.111615).
+- OLEA-PRED — [Dataset and terms of use](https://doi.org/10.5281/zenodo.10920137).
 
-Les données brutes et certains poids ne sont pas distribués avec le code. Vérifier les conditions de chaque source avant redistribution.
+Raw data and some model weights are not distributed with the code. Check each source’s terms before redistribution.
 
 ---
 
-## 👥 Auteurs
+## 👥 Authors
 
 **MOUZARIA Imrane · MSITTA Yazid**
 

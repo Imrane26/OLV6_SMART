@@ -1,0 +1,974 @@
+\documentclass[preprint,12pt,a4paper]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{graphicx,booktabs,tabularx,amsmath,amssymb}
+\usepackage{url,hyperref,listings}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\journal{SoftwareX}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,
+  frame=single,showstringspaces=false}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\widefig}[4]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=#1\textwidth,height=.72\textheight,keepaspectratio]{#2}
+  \caption{#3}\label{#4}\end{figure}}
+
+\begin{document}
+\begin{frontmatter}
+\title{OLV6: A microservices platform for temporal monitoring of olive tree decline}
+\author{Imrane Mouzaria}
+\author{Yazid Msitta}
+\address{École Marocaine des Sciences de l'Ingénieur (EMSI), Morocco}
+\begin{abstract}
+Olive tree monitoring requires observations that can be linked across
+campaigns and interpreted in their acquisition context. OLV6 brings tree
+tracking, image comparison, numerical time-series analysis, risk
+prioritisation and field inspection into a single web platform. Java
+services manage records and access rights, while a Python worker performs
+image registration and exploratory analysis. An API gateway controls access,
+and RabbitMQ supports asynchronous tasks. The platform provides a role-based
+interface for agronomists, farmers and administrators. Local experiments
+cover RGB crown-window classification, prediction of a later SPAD reading,
+and a Siamese demonstration trained on simulated colour changes. A local
+spatial split gives a crown-classification accuracy of 0.917 for the
+PyTorch implementation. Five-fold validation on 75 trees gives a SPAD mean
+absolute error of 6.20, compared with 11.36 for persistence. These tasks
+have different targets and do not establish a diagnosis of decline. The
+software records methods and observations for review, with independent
+orchard validation remaining necessary.
+\end{abstract}
+\begin{keyword}
+olive trees \sep temporal monitoring \sep microservices \sep deep learning
+\sep remote sensing \sep field inspection
+\end{keyword}
+\end{frontmatter}
+
+\section*{Required Metadata}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}l p{.32\textwidth} X@{}}
+\toprule
+Nr. & Code metadata description & Value \\
+\midrule
+C1 & Current code version & OLV6, main branch \\
+C2 & Repository & \url{https://github.com/Imrane26/OLV6_SMART} \\
+C3 & Legal code license & No reuse license granted \\
+C4 & Version control & Git \\
+C5 & Languages and tools & Java 17, Spring Boot, Python, FastAPI,
+PyTorch, ONNX Runtime, React, TypeScript, Envoy, RabbitMQ, H2, Docker \\
+C6 & Requirements & Docker Compose; Node.js for the web interface.
+Local development also uses Maven and Python. \\
+C7 & Documentation & Repository README and service documentation \\
+C8 & Support & Repository issue tracker \\
+\bottomrule
+\end{tabularx}
+\caption{Code metadata for the OLV6 repository.}\label{tab:metadata}
+\end{table}
+
+\section{Motivation and significance}
+An olive tree can appear different in two images for several reasons.
+Illumination, viewing angle, seasonal development and water availability
+can all affect the observed signal. A single image describes the visible
+state of a crown at one acquisition. It provides limited evidence about
+when a change began or whether it persisted. Monitoring therefore begins
+with an identity and a date, followed by a comparison whose assumptions
+remain visible to the person reviewing the result.
+
+The distinction between temporary variation and sustained decline is
+important for inspection planning. A fall in a vegetation index followed
+by a return towards its initial value differs from a fall that continues
+through the last observation. Neither pattern alone identifies a cause.
+The observations may have different spatial resolutions or may have been
+collected under different conditions. Field findings are needed to
+interpret the signal and to establish whether an intervention is warranted.
+
+The Normalized Difference Vegetation Index (NDVI) combines near-infrared
+and red reflectance. With reflectances $N$ and $R$, respectively, it is
+defined as
+\begin{equation}
+\mathrm{NDVI}=\frac{N-R}{N+R}, \qquad N+R\ne 0.
+\label{eq:ndvi}
+\end{equation}
+The index is useful for comparing vegetation signals, provided that the
+bands and acquisition conditions are compatible. A decrease does not
+identify a disease. Shadows, bare soil in a sampling window and sensor
+differences can change the value. OLV6 retains the source and date where
+available so that these factors can be considered during review.
+
+Three practical tasks motivate the software. First, observations from
+different campaigns need to be associated with the same tree. Second,
+image and numerical comparisons need to record the method used and the
+data to which it was applied. Third, a candidate identified by a rule
+needs to be connected to a field inspection and its outcome. These tasks
+require records that can be retrieved after the original calculation.
+
+OLV6 implements these tasks as a web platform with independently
+addressable services. The interface presents plots and tree observations,
+while the services manage records, calculations and access checks. The
+separation permits a change in the worker's comparison method without
+replacing the tracking and inspection records. It also allows a field
+finding to be stored independently of the score that prompted the visit.
+
+\subsection{Scope and contribution}
+The contribution is the integration of temporal monitoring operations
+with a reviewable software workflow. An agronomist can record an
+observation, request a comparison, assess available indicators and
+document an inspection. A farmer can consult information for assigned
+plots. An administrator manages accounts and assignments. The platform
+distinguishes the calculated indicators from the subsequent field label.
+
+The experiments reported here answer separate questions. A crown
+classifier distinguishes small image windows containing a crown from
+background windows. A regression model predicts a later SPAD reading
+from an earlier reading. A Siamese demonstration estimates an artificial
+colour change between two inputs. The experiments do not share a single
+target variable and their metrics should not be ranked as if they did.
+The software provides a setting for future evaluation with dated,
+independent field observations.
+
+\section{Software description}
+\subsection{Software architecture}
+Figure~\ref{fig:architecture} shows the logical organisation of OLV6.
+The React and TypeScript interface communicates with an API gateway.
+The gateway routes requests to authentication, tracking, change analysis,
+risk assessment and field inspection services. A Python worker handles
+image and numerical processing. RabbitMQ supports asynchronous messages.
+The local deployment uses Docker Compose to start the services and their
+infrastructure dependencies.
+
+\widefig{.95}{figures/expanded/architecture.png}
+{Logical architecture of OLV6. The web interface accesses the business services
+through the gateway; the worker performs analysis and RabbitMQ supports
+asynchronous exchanges.}{fig:architecture}
+
+The Java services use Spring Boot and maintain their own persistent
+records in H2 databases. Separate Docker volumes retain the local records
+for each service. This arrangement keeps the authentication data and
+business records distinct. It does not by itself provide distributed
+transactions between services. A record created in one service should
+therefore be interpreted with its own identifier and state.
+
+The gateway uses Envoy for routing and checks JWTs on protected routes.
+The local mesh configuration includes proxies for the tracking,
+analysis, risk, inspection and worker services. The provisioning step
+creates local certificates and configuration for the protected service
+connections. The configuration is designed for a trusted local Docker
+environment. A public deployment would require additional network and
+secret-management controls.
+
+\subsection{Service responsibilities}
+Table~\ref{tab:services} summarises the main components. The same Java
+application artefact can be started with a service-kind setting for the
+different business responsibilities. Each running instance exposes the
+operations relevant to its configured role.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.27\textwidth}X@{}}
+\toprule
+Component & Responsibility \\
+\midrule
+Authentication & Accounts, roles, plot assignments and signed access tokens. \\
+Tree tracking & Tree identifiers, dated observations and spatial association. \\
+Change analysis & Requests to the worker and persistent comparison history. \\
+Risk assessment & Normalised indicators, threshold and persistence checks. \\
+Field inspection & Planned missions, target trees and recorded findings. \\
+Python worker & Image registration, optional ONNX inference and series comparison. \\
+Gateway and proxies & Routing, access checks and local service connections. \\
+RabbitMQ & Task and result queues for asynchronous processing. \\
+Web interface & Role-specific views and forms for the monitoring workflow. \\
+\bottomrule
+\end{tabularx}
+\caption{Responsibilities of the principal platform components.}\label{tab:services}
+\end{table}
+
+\subsection{Records and identifiers}
+A plot groups trees that can be followed across dates. An observation
+contains a plot identifier, date and coordinates. Optional fields include
+a bounding box, NDVI, SPAD, source and coordinate reference system.
+The tracking service orders observations by date. When an observation
+for the same tree and date is added, the current implementation replaces
+the earlier observation for that date. A tree cannot be moved to a
+different plot by adding an observation to its history.
+
+An analysis record contains a job identifier, plot identifier, the two
+dates, creation time and worker result. A risk record is associated with
+a tree and date. An inspection contains a mission identifier, target
+trees, status and confirmations. These identifiers support retrieval
+without assuming that the same image filename uniquely identifies a tree.
+Figure~\ref{fig:classes} presents the domain concepts and their relationships.
+
+\widefig{.92}{figures/expanded/classes.png}
+{Domain class diagram for users, plots, trees, observations, analyses,
+risks, inspections and validations. The diagram is conceptual; records
+are stored by the corresponding services.}{fig:classes}
+
+\subsection{Authentication and authorisation}
+The authentication service stores accounts in its H2 volume. Passwords
+are hashed with BCrypt. The service signs access tokens with an RSA key,
+and the gateway verifies the signature, issuer, audience and expiration.
+The local authentication guide specifies a 30-minute token lifetime.
+Initial administrator credentials are supplied through local environment
+configuration when the account store is empty. They should remain outside
+the repository.
+
+Role checks determine which operations are available. An administrator
+can create accounts and assign plot identifiers to farmers. An agronomist
+can request analyses and record field findings. A farmer sees the data
+for assigned plots through a filtered view. The server rejects direct
+access by the farmer to protected business operations. A farmer without
+assigned plots receives no plot data. This behaviour also needs checking
+at the API boundary, independently of which menu entries the interface
+displays.
+
+\subsection{Software functionalities}
+Figure~\ref{fig:usecase} summarises the actions available to the three
+roles. The workflow starts with an authenticated session. A plot and a tree
+provide the context for observations and analyses. A risk assessment
+can identify a candidate for inspection when the configured conditions
+are met. The inspection record then captures the agronomist's finding.
+
+\widefig{.88}{figures/expanded/use-cases.png}
+{Use cases for the farmer, agronomist and administrator.}{fig:usecase}
+
+The overview displays recorded information and the positions of trees.
+The plot selector changes the context of the displayed observations.
+Analysis forms accept dated image pairs or ordered NDVI values. The
+results retain the method used, which matters when a demonstration
+model or a reference calculation is involved. Risk and inspection pages
+provide access to the corresponding records.
+
+The map can use a satellite basemap when the configured provider key
+is available. Tree points remain associated with their records so that
+the user can inspect the corresponding information. Basemap imagery
+provides geographic context. It is not automatically the image pair
+used by the analysis worker, and its display does not supply a field label.
+
+\subsection{Processing sequences}
+Figure~\ref{fig:comparison} follows a two-image request. The interface
+checks the inputs and passes the request through the gateway. The change
+service checks the date order, calls the worker and records the result
+with the plot and dates. The worker returns indicators and processing
+details. Invalid inputs are reported to the caller so that the request
+can be corrected.
+
+\widefig{.95}{figures/expanded/comparison-sequence.png}
+{Sequence of a two-image comparison, including input validation
+and storage of the result.}{fig:comparison}
+
+The inspection sequence is shown in Figure~\ref{fig:inspection}. A finding
+includes a date, a label and optional notes or photos. The service checks
+that the tree belongs to the mission and that the label is accepted.
+The mission becomes completed when every target tree has a confirmation.
+
+\widefig{.95}{figures/expanded/inspection-sequence.png}
+{Sequence of inspection validation by an agronomist.}{fig:inspection}
+
+\subsection{Asynchronous tasks}
+The worker also consumes tasks from a durable RabbitMQ queue and
+publishes results to a separate queue. The task envelope carries a
+job identifier and a request identifier. The consumer acknowledges a
+task after publishing the result with broker confirmation. An invalid
+envelope is discarded with a warning. A connection interruption causes
+the consumer to retry the connection.
+
+The synchronous image-comparison path returns the result to the caller
+through HTTP. The queue path is available for asynchronous work. The
+two paths serve different interaction patterns. Identifiers are useful
+when following a request across service logs. The local queue configuration
+is intended for development and should be secured before use outside
+the local environment.
+
+\subsection{Sample code snippet}
+The risk service calculates the arithmetic mean of the indicators
+provided in the request. The following shortened extract illustrates the
+aggregation after each supplied indicator has been checked against
+$[0,1]$.
+\begin{lstlisting}[language=Java]
+if (count == 0)
+    throw new IllegalArgumentException("Indicateur requis");
+double value = sum / count;
+\end{lstlisting}
+The score is compared with a threshold and the preceding non-seasonal
+records for the same tree. The implementation stores the indicators,
+threshold, persistence setting and resulting status with the record.
+This makes it possible to explain which inputs contributed to a score.
+
+\subsection{Methods and data}
+\subsubsection{Observation sources}
+The project uses several sources for distinct tasks
+\cite{oqds,olea,repo}. Table~\ref{tab:data}
+separates the available observations from the questions they can answer.
+An image annotation identifying a visible crown does not provide a dated
+diagnosis, and a SPAD measurement does not provide a corresponding image mask.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.23\textwidth}XX@{}}
+\toprule
+Source & Available material & Use in OLV6 \\
+\midrule
+OliveTreeCrownsDb & RGB images and crown annotations &
+Classification of image windows and simulated-change pairs. \\
+OQDS & Raster imagery and mapped points &
+Illustration of spatially located image extracts across labelled years. \\
+OLEA-PRED & Field measurements including two SPAD columns &
+Prediction of the later SPAD reading from the earlier reading. \\
+FBS & Drone and M6 rasters with mapped tree points &
+Local NDVI sampling and comparison of acquisition characteristics. \\
+\bottomrule
+\end{tabularx}
+\caption{Data sources and their roles in the local work.}\label{tab:data}
+\end{table}
+
+For a temporal image comparison, both views should refer to the same
+tree, with acquisition dates and compatible spatial context. OQDS
+provides extracts associated with a mapped point across two labelled
+years. The example uses point 2449 and extracts from the 2019 and 2021
+rasters. The year labels do not establish exact acquisition dates.
+The crop includes surrounding pixels, and identity and alignment should
+be checked before interpreting any difference.
+
+The FBS material contains two rasters with different sensors and spatial
+resolutions. The drone raster has five bands, with a reported pixel size
+of approximately 2.26 cm, and the M6 raster has four bands at approximately
+50 cm. Both were inspected in the projected coordinate system
+EPSG:26191. The mapped point coordinates were transformed from WGS84
+before sampling. The acquisition dates were not established in the
+examined metadata. These rasters cannot therefore be treated as a
+validated before-and-after pair.
+
+\subsubsection{Illustrations from the source data}
+Figure~\ref{fig:oqds-pair} shows two RGB crops associated with
+mapped point 2449 in the OQDS material \cite{oqds}. The raster
+labels identify the years 2019 and 2021. Exact acquisition dates
+were not established for these local extracts. Each crop includes
+surrounding pixels, so the visible differences cannot be assigned
+to the target tree without checking correspondence and image quality.
+The source's estimated infection year is not a confirmed diagnosis
+for this example.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.34\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/expanded/oqds-2019.jpg}
+
+{\small 2019}
+\end{minipage}\hspace{.04\textwidth}
+\begin{minipage}{.34\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/expanded/oqds-2021.jpg}
+
+{\small 2021}
+\end{minipage}
+\caption{RGB crops associated with OQDS point 2449, extracted
+from rasters labelled 2019 and 2021. The crops include the
+neighbourhood of the mapped point. Source: Crecco et al. \cite{oqds}.}
+\label{fig:oqds-pair}
+\end{figure}
+
+Figure~\ref{fig:fbs-ndvi} plots local median NDVI values sampled
+at the same 24 mapped points in the FBS drone and M6 rasters
+\cite{olea}. The diagonal marks equal values. The two sensors have
+different spatial resolutions, and the acquisition dates were not
+established in the examined metadata. Differences therefore cannot
+be interpreted as changes over time. Each sample can include
+non-crown pixels.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.78\textwidth]{figures/expanded/fbs-ndvi.png}
+\caption{Local median NDVI at 24 FBS mapped points, sampled
+from the drone and M6 rasters. The dashed line denotes equal
+values. The sensors differ in spatial resolution.}
+\label{fig:fbs-ndvi}
+\end{figure}
+
+\subsubsection{Sampling vegetation indices}
+The FBS script reads a local window around each mapped tree and computes
+NDVI from the red and near-infrared bands using
+Equation~\ref{eq:ndvi}. It retains finite values in the interval
+$[-1,1]$ and reports their median. The requested window radius is
+approximately 0.5 m, rounded to at least one pixel. Because the pixel
+sizes differ, the effective windows differ between sensors.
+
+The script records raster dimensions, band descriptions, resolution,
+coordinate system and the number of valid samples. The local run
+returned values for 24 mapped points in each raster. A point inside a
+window does not guarantee that the full window contains only crown
+pixels. Differences may reflect mixed pixels or sensor characteristics.
+The resulting values support a sampling check and do not establish
+temporal decline.
+
+\subsubsection{Spatial association}
+For each new observation, the tracking service searches earlier
+observations from the same plot. For coordinates $(x_1,y_1)$ and
+$(x_2,y_2)$ it computes
+\begin{equation}
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+\end{equation}
+Candidate pairs within the configured distance are sorted by distance,
+then by bounding-box overlap when available. A greedy assignment
+prevents a previous observation from being assigned to multiple new
+observations. An unmatched observation receives a new identifier.
+
+When boxes are available, overlap is measured by intersection over
+union, the area of the intersection divided by the area of the union.
+Multiple possible previous identifiers are exposed as ambiguous.
+The distance uses the units of the supplied coordinates. A threshold
+interpreted as metres requires compatible projected coordinates in
+metres. Longitude and latitude in degrees cannot be used directly
+with a metre-based threshold.
+
+\subsubsection{Image registration and comparison}
+The worker decodes both images and extracts ORB features from their
+grayscale versions. It matches binary descriptors using Hamming
+distance and applies a nearest-neighbour ratio test of 0.75.
+At least four accepted correspondences are needed to estimate a
+homography. RANSAC estimates the transformation with a 3-pixel
+reprojection threshold. The second view is warped into the coordinate
+system of the first.
+
+The worker records the homography, number of inliers and mean
+reprojection error on the inliers. It also computes the fraction of
+the first image covered by the warped second image. A pair with less
+than half of the first image covered is rejected. These checks limit
+some registration failures. A homography can still be unsuitable for
+large viewpoint changes, depth variation or repetitive foliage.
+
+Without a configured ONNX model, the worker computes the mean
+absolute pixel difference over the overlapping region, divided by
+255 for 8-bit images. This reference distance is in $[0,1]$.
+It can respond to lighting, exposure and background changes. The
+response identifies the method as a pixel-difference baseline.
+
+With a configured model, the aligned RGB images are resized to the
+input dimensions, scaled to $[0,1]$ and converted to NCHW tensors.
+The worker accepts a scalar distance or two embeddings from which
+it computes a Euclidean distance. The output is clipped to $[0,1]$.
+The model provenance is included in the response. In the demonstration
+configuration, the ONNX model was trained on simulated colour changes.
+Its distance is not a probability of disease.
+
+Optional masks can provide a relative crown-area loss. If $A_0$ and
+$A_1$ are the crown areas before and after registration, the worker
+uses the clipped value of $(A_0-A_1)/A_0$ when $A_0>0$.
+Optional red and near-infrared inputs provide a vigor-loss indicator
+from the mean NDVI decrease over valid pixels, divided by two and
+clipped to $[0,1]$. The supplied masks and bands must correspond
+spatially to the images for these indicators to be meaningful.
+
+\subsubsection{Numerical temporal analysis}
+The series comparison accepts between 2 and 500 ordered NDVI values
+in $[-1,1]$. It compares a fixed drop from the first value, a
+one-sided cumulative sum and an isolation forest \cite{page,breiman}. The fixed-drop
+reference flags values at least 0.10 below the first observation.
+The isolation forest is available from eight observations onward.
+The implementation uses 100 random trees and a fixed random seed.
+
+For the cumulative sum, let $v_0$ be the initial NDVI and $v_t$ the
+current value. The implemented update is
+\begin{equation}
+S_t=\max(0,S_{t-1}+v_0-v_t-0.02).
+\label{eq:cusum}
+\end{equation}
+An alert is recorded when $S_t\geq 0.3$. Repeated small decreases
+can therefore accumulate. The update uses the first value as the
+reference, so an unusual first measurement can affect later alerts.
+The parameters are exploratory and require calibration.
+
+The isolation forest uses the value and its difference from the
+initial value as features. It scores observations according to how
+readily random partitions isolate them. The implementation selects
+the highest-scoring fraction using a rank cutoff and excludes tied
+scores at that cutoff. On a short series, one observation can change
+the ranking substantially. A high score indicates an unusual value
+within the supplied series.
+
+Recovery is assessed separately. At least three observations are
+needed. The rule first checks for a drop of at least 0.10 from the
+initial value, then checks whether the last observation is within
+0.05 of the initial level after the trough. The resulting status
+describes the observed pattern. A longer series with seasonal context
+is needed to assess whether a decline is persistent.
+
+\subsubsection{Risk prioritisation}
+Let $I$ be the set of available normalised indicators among crown loss,
+vigor loss and image distance. The current risk score is
+\begin{equation}
+R=\frac{1}{|I|}\sum_{i\in I}i,\qquad |I|>0.
+\label{eq:risk}
+\end{equation}
+The service checks the current score against a threshold and examines
+the required number of earlier non-seasonal records for the same tree.
+The default threshold is 0.6 and the default persistence is two
+records. Seasonal records receive a separate status. The average
+gives equal weight to the available indicators, so scores with different
+sets of inputs may have different interpretations.
+
+For example, a crown loss of 0.8 and a vigor loss of 0.7 yield
+$R=0.75$. With the default settings, the current record becomes a
+candidate if the preceding eligible record also meets the threshold.
+These numbers illustrate the rule. They do not describe a measured
+orchard or an agronomic diagnosis.
+
+\subsection{Learning experiments}
+\subsubsection{Crown-window classification}
+The crown experiment extracts RGB windows from annotated images in
+OliveTreeCrownsDb. The target is binary: crown or background. The
+classifier operates on a small window. It does not return a full-image
+tree map or a health label. The training and validation image lists
+are retained with the metrics.
+
+The local split uses GPS image centres and a 120 m buffer. This
+reduces the proximity of training and validation centres. Full image
+footprints have yet to be checked for overlap. Consequently, the
+reported validation results should be interpreted as local
+measurements under this split.
+
+Two implementations are recorded, including a PyTorch implementation
+\cite{torch}. The NumPy CNN reports accuracy
+0.899, precision 0.958 and recall 0.834. The PyTorch CNN reports
+accuracy 0.917, precision 0.984 and recall 0.848 on 434 validation
+windows. Both use the same listed validation images. Their window
+selection and training implementations should be checked before
+attributing the full difference to the framework.
+
+\widefig{.88}{figures/expanded/crown-confusion.png}
+{Confusion matrices from the two local crown-classification artifacts.
+Rows show observed classes and columns show predicted classes.}{fig:confusion}
+
+For the PyTorch experiment, the matrix contains 184 true positives,
+3 false positives, 214 true negatives and 33 false negatives.
+Accuracy is the fraction of correctly classified windows.
+Precision is the fraction of predicted crown windows that are
+labelled as crowns. Recall is the fraction of labelled crown windows
+that the model identifies. The false negatives show that some
+labelled crowns are missed even when overall accuracy is high.
+
+\widefig{.82}{figures/expanded/crown-loss.png}
+{Recorded training loss for the PyTorch crown classifier over 12 epochs.
+The curve describes optimisation on the training data.}{fig:crownloss}
+
+Figure~\ref{fig:crownloss} shows the recorded training loss.
+A falling training loss indicates that the optimisation objective
+decreased on the training windows. It does not measure performance
+on a new orchard. The separate validation metrics and confusion
+matrix provide the local evidence about classification.
+
+\subsubsection{SPAD prediction}
+The OLEA-PRED experiment uses two dated SPAD columns from the first
+worksheet. The input is the reading from 2 October 2023 and the
+target is the reading from 27 October 2023. SPAD is a leaf
+chlorophyll-related meter reading. The experiment predicts a
+numerical reading. It does not assign a disease category.
+
+The multilayer perceptron has one hidden layer of eight units
+with a hyperbolic tangent activation and a linear output. Input
+and target scaling are fitted on the training portion of each fold.
+The implementation uses a squared-error objective and an
+Adam-style update for 500 steps. Five folds partition the 75
+unique tree records. Each held-out prediction comes from a model
+fitted on the other folds.
+
+The persistence reference uses the earlier reading as the prediction
+for the later reading. Mean absolute error is
+\begin{equation}
+\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|.
+\end{equation}
+The MLP reports MAE 6.20 and persistence reports 11.36 in SPAD
+units. The result is based on one series and needs independent
+orchard validation. The five folds do not establish transfer
+to a different season or sensor.
+
+\widefig{.78}{figures/expanded/spad-mae.png}
+{Mean absolute error for the SPAD perceptron and persistence reference
+in five-fold validation on 75 trees. Lower values indicate less error.}{fig:spad}
+
+\subsubsection{Siamese demonstration}
+The Siamese model applies the same convolutional encoder to both RGB
+inputs. The encoder produces a 12-dimensional representation.
+For embeddings $z_0$ and $z_1$, the output is
+\begin{equation}
+d=1-\exp\bigl(-\|z_0-z_1\|_2^2\bigr).
+\end{equation}
+The model is trained to approximate a synthetic change target.
+The training script starts from real crown windows and creates
+artificial colour changes with exposure variation and noise.
+The target is derived from the simulated change severity.
+
+The recorded run used 1,568 training pairs and 1,736 validation
+pairs. Its validation MAE was approximately 0.0221 against the
+synthetic target. The model was exported to ONNX for optional
+worker inference \cite{onnx}. The split uses image centres with a 120 m buffer,
+and complete footprints remain to be verified.
+
+\widefig{.82}{figures/expanded/siamese-loss.png}
+{Training mean squared error for the Siamese synthetic-change
+demonstration. The vertical axis is logarithmic.}{fig:siameseloss}
+
+Figure~\ref{fig:siameseloss} reports the training objective across
+20 epochs. The small validation error measures agreement with
+the synthetic target. Real changes can involve geometry, seasonal
+variation and causes absent from the colour simulation. The
+experiment provides an integration demonstration and does not
+validate a detector of real decline.
+
+\subsubsection{Interpretation across experiments}
+Table~\ref{tab:results} brings together the recorded results.
+The tasks use different targets and evaluation protocols.
+Accuracy measures correct window labels, while MAE measures
+the average absolute difference from a numerical target. The
+Siamese target is simulated. These values cannot be compared
+as scores for a single disease-detection task.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}XX@{}}
+\toprule
+Experiment & Recorded result & Evaluation scope \\
+\midrule
+NumPy crown CNN & Accuracy 0.899; precision 0.958; recall 0.834 &
+Local RGB windows, spatial split. \\
+PyTorch crown CNN & Accuracy 0.917; precision 0.984; recall 0.848 &
+434 validation windows, spatial split. \\
+SPAD MLP & MAE 6.20; persistence 11.36 &
+Five folds, 75 trees from one series. \\
+Siamese demo & MAE 0.0221 & 1,736 validation pairs with simulated
+colour changes. \\
+\bottomrule
+\end{tabularx}
+\caption{Local learning results. The targets and units differ by task.}
+\label{tab:results}
+\end{table}
+
+Table~\ref{tab:model-roles} separates the models by their
+inputs and outputs. Their reported metrics answer different
+questions. Only the Siamese demonstration compares two image
+inputs, and its training targets are simulated.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.19\textwidth}XX@{}}
+\toprule
+Model & Input & Output \\
+\midrule
+Crown CNN & One RGB window from OliveTreeCrownsDb \cite{crowns} &
+Binary crown or background class. \\
+Siamese demo & Two RGB windows with simulated colour changes
+for training & Bounded experimental distance between embeddings. \\
+SPAD MLP & Earlier field SPAD reading from OLEA-PRED \cite{olea} &
+Predicted later SPAD reading. \\
+\bottomrule
+\end{tabularx}
+\caption{Inputs and outputs of the local learning experiments.}
+\label{tab:model-roles}
+\end{table}
+
+\section{Illustrative examples}
+\subsection{Starting the local platform}
+The local environment is started from the repository's
+\code{microservices} directory with Docker Compose. The service
+configuration includes persistent volumes and local networking.
+The authentication guide describes how to initialise the first
+administrator using environment variables. The initial password
+should be kept in a local secret configuration.
+
+\begin{lstlisting}
+docker compose up --build -d
+docker compose ps
+python validate_services.py --ready
+python validate_monitoring.py
+\end{lstlisting}
+The readiness script checks the service endpoints on ports 8001 to
+8005. The monitoring script checks the configured Prometheus targets
+and Grafana. These checks establish that the configured endpoints
+respond at the time of the test. They do not establish that every
+business operation produces a correct result.
+
+The development interface is started from the \code{frontend}
+directory using \code{npm install} and \code{npm run dev}.
+The address printed by the development server opens the web
+application. The administrator can create accounts and assign plots
+to farmers. The assignment controls the data visible in the
+farmer's view.
+
+\subsection{Exploring a plot}
+Figure~\ref{fig:overview} shows the overview interface. The
+dashboard summarises recorded trees and plots, inspection
+candidates and the available NDVI measurements. The map displays
+tree positions in the selected plot. A missing NDVI value is
+shown as unavailable. It should not be interpreted as a measured
+zero.
+
+\widefig{.96}{figures/expanded/overview.png}
+{OLV6 overview interface. The map and indicators reflect the
+records available in the selected view.}{fig:overview}
+
+The map's satellite layer can be enabled with a configured
+provider key. The base imagery helps locate the observations.
+The plotted tree identifiers link the geographic view to the
+stored records. If a provider does not supply imagery at a
+requested zoom level, the points still represent the recorded
+locations. The displayed base map does not serve as a
+time-stamped image pair for the comparison endpoint.
+
+\subsection{Comparing images}
+The analysis page accepts a plot identifier, tree identifier,
+initial and final dates, and two image files. The dates must
+be ordered. For a meaningful temporal comparison, the images
+should show the same tree. Figure~\ref{fig:analysis} shows the
+analysis interface, which also provides numerical series comparison.
+
+\widefig{.94}{figures/expanded/analyses.png}
+{Analysis interface for image comparisons and numerical series.
+The result should be read together with the method and input dates.}{fig:analysis}
+
+The OQDS example uses crops associated with point 2449 from
+rasters labelled 2019 and 2021. Exact dates were not established
+in the local extract. The dates entered in the form are
+therefore illustrative. Spatial correspondence and the presence
+of neighbouring vegetation must be checked before interpreting
+the output. A distance can indicate image differences without
+identifying their cause.
+
+The separate \code{temporal-example} files offer a reproducible
+simulation. The first crop comes from an annotated RGB image.
+The second is produced by changing the colours of that same
+crop. The pair demonstrates the input and inference path with
+a known artificial change. Its dates are fictional and it
+cannot be used as evidence of change in a real orchard.
+
+\subsection{Reviewing risk and inspection}
+The risk view presents the score and status associated with a
+tree record. A candidate can be selected for inspection when
+the threshold and persistence conditions are met. Seasonal
+records have a separate status. Figure~\ref{fig:riskview}
+shows the risk interface.
+
+\widefig{.92}{figures/expanded/risks.png}
+{Risk view for reviewing recorded scores and candidate status.}{fig:riskview}
+
+An inspection mission contains the identifiers of its target
+trees. The agronomist records a finding using the supported
+labels and may add notes or photos. The service updates the
+mission status as confirmations are added. The recorded
+finding can later be consulted in the inspection history.
+Figure~\ref{fig:inspectionview} illustrates the interface.
+
+\widefig{.92}{figures/expanded/inspections.png}
+{Inspection interface for reviewing missions and recorded findings.}{fig:inspectionview}
+
+The sequence supports a trace from a candidate to a field
+record. A label entered for a demonstration is an example
+record. Evaluation of the risk rule requires independent
+field findings collected under a defined protocol.
+
+\subsection{Comparing a temporary and sustained decrease}
+Consider the illustrative NDVI sequence
+$0.76, 0.75, 0.72, 0.68, 0.64, 0.62, 0.60, 0.58$.
+The fixed-drop rule flags values at least 0.10 below
+the starting value. CUSUM can accumulate smaller decreases
+before the fixed-drop condition is reached. The isolation
+forest compares each value with the distribution within the
+series. The methods need not flag the same observations.
+
+A second simulated series can fall and then return close to
+its starting level. The recovery rule examines the trough
+and the last observation. The result describes a pattern
+in the supplied series. Seasonal context and additional
+observations are required to assess what that pattern means
+for the tree.
+
+\subsection{Verification and delivery}
+\subsubsection{Service verification}
+The repository contains unit and integration checks for the
+worker, authentication, tracking, messaging, request
+identifiers and monitoring configuration. The Java tests
+cover service behaviour and persistence. Python tests
+exercise image comparison, queue processing and configuration
+checks. Each test should be interpreted in the context of
+its fixtures and environment.
+
+The readiness endpoint indicates whether a service can
+respond to the configured probe. A business integration
+check additionally exercises a request through the gateway.
+For example, the authentication check requests an access
+token and verifies that one is returned. The frontend check
+loads the HTML and checks the gateway proxy route.
+These probes complement unit tests.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}p{.25\textwidth}XX@{}}
+\toprule
+Check & Evidence examined & Scope \\
+\midrule
+Readiness & Service health responses & Endpoint availability. \\
+Authentication & Login token and access checks & Protected routes and role boundaries. \\
+Image worker & Valid and incomplete image pairs & Processing and input rejection. \\
+Monitoring & Prometheus targets and Grafana & Local monitoring configuration. \\
+Frontend & HTML and gateway proxy health & Web container and proxy connectivity. \\
+\bottomrule
+\end{tabularx}
+\caption{Examples of verification checks present in the repository.}
+\label{tab:checks}
+\end{table}
+
+An additional local run of five Python unit-test modules completed
+with 18 tests and no failures. Table~\ref{tab:unit-run} gives the
+number of tests in each module. These tests include mocked
+subprocess calls, so their success does not demonstrate a live
+Docker deployment or remote image publication.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
+\toprule
+Test module & Passed \\
+\midrule
+\texttt{test\_worker} & 4 \\
+\texttt{test\_mesh\_config} & 1 \\
+\texttt{test\_monitoring\_config} & 2 \\
+\texttt{test\_ci\_pipeline} & 7 \\
+\texttt{test\_jenkins\_components} & 4 \\
+\midrule
+Total & 18 \\
+\bottomrule
+\end{tabularx}
+\caption{Results of the selected local Python unit-test run.}
+\label{tab:unit-run}
+\end{table}
+
+\subsubsection{Continuous integration and delivery}
+The Jenkins pipeline prepares an isolated Compose environment.
+Backend branches build and deploy authentication, gateway,
+tracking, analysis, risk, inspection and the Python worker.
+The frontend image is built and deployed after the integration
+stage. A final check tests the frontend and its gateway route.
+Publication to a remote registry is conditional on the
+configured parameters and credentials.
+
+\widefig{.98}{figures/expanded/jenkins.png}
+{Jenkins pipeline view for OLV6. The backend branches show
+build, image and deployment stages, followed by frontend
+and verification stages.}{fig:jenkins}
+
+The pipeline can require additional image scanning and
+software bills of materials when the corresponding option
+is enabled. A local run does not imply that a remote
+registry publication occurred. The pipeline uses a unique
+prefix for test resources so that verification can be
+separated from the normal local environment.
+
+\subsubsection{Monitoring}
+Prometheus collects configured service metrics, while
+Grafana presents dashboards. The available panels include
+target availability, request rates, Java latency and
+JVM memory. A percentile latency is a summary of observed
+requests over the selected time window. It should be read
+with the traffic level and the query definition. A panel
+with no data may reflect an absent metric series or an
+empty query result, and requires investigation before
+concluding that the error rate is zero.
+
+Alertmanager is configured alongside the monitoring stack.
+The monitoring validation checks the local configuration
+and targets. No production throughput or uptime figure is
+claimed from these checks. A load experiment would need a
+defined workload, duration, hardware and error criterion.
+
+\section{Impact and limitations}
+OLV6 brings the observation history, analysis method and
+field finding into a common workflow. For a researcher,
+these records provide a basis for examining whether
+an alert preceded a later finding. For an agronomist,
+the interface organises the information needed to review
+a candidate. Farmers can consult the records associated
+with their assigned plots.
+
+The service boundaries make it possible to replace an
+analysis implementation while retaining the tracking and
+inspection interfaces. A new model must still satisfy
+the worker's input and output contract. Its provenance
+and evaluation protocol need to be recorded before its
+scores can be interpreted in the same workflow.
+
+The available datasets constrain the conclusions.
+Crown-window accuracy describes a local binary
+classification task. The SPAD experiment predicts a
+reading from a previous reading in one series. The
+Siamese model learns simulated colour changes. None of
+these experiments supplies independent, dated labels
+of decline for a set of monitored trees.
+
+Image comparisons are sensitive to illumination,
+registration and scene changes. Spatial association can
+be ambiguous when trees are close together. Risk scores
+depend on the available indicators and the thresholds
+selected. Different sets of indicators can produce
+the same mean. These limitations motivate retaining
+the inputs and method alongside the score.
+
+A field evaluation should collect repeated observations
+for the same trees, compatible acquisition metadata and
+independent expert findings. The evaluation could then
+report the number of missed candidates and false alerts
+at each threshold, with results separated by orchard
+and season. Such a study remains future work. Time
+savings and commercial adoption have not been measured.
+
+\section{Conclusions}
+OLV6 combines tree tracking, image comparison, numerical
+series analysis, risk prioritisation and field inspection
+in a modular web platform. The local services provide
+role-based access and retain the context of the analyses.
+The experiments illustrate crown classification, SPAD
+prediction and a simulated-change Siamese model.
+
+The results support further evaluation of the workflow.
+Independent orchard data with dated field findings are
+needed to measure the ability of the platform to identify
+trees requiring inspection. The existing records and
+method indicators provide a starting point for that work.
+
+\section*{Acknowledgements}
+The authors acknowledge the producers of the datasets
+used in the local experiments and the open-source software
+supporting the platform.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{oqds}
+L. Crecco, D. Morelli, E. Raparelli, M. Di Giulio, S. Bajocco,
+Detecting olive quick decline syndrome: A satellite-based dataset
+for a case study in Apulia Region, Data in Brief 60 (2025) 111615.
+\url{https://doi.org/10.1016/j.dib.2025.111615}.
+
+\bibitem{olea}
+Y. Bouslihim, A. Bouasria, R. Aicha, A. Salem, D. Lóczy, Z. Orban,
+Data and Script for: Olive Trees Health and Yield Prediction through
+EO data and Machine Learning (OLEA-PRED), EO AFRICA Research and
+Development Facility, Zenodo, 2024.
+\url{https://doi.org/10.5281/zenodo.10920137}.
+
+\bibitem{crowns}
+Y. Hnida, M. A. Mahraz, A. Achebour, A. Yahyaouy, J. Riffi, H. Tairi,
+OliveTreeCrownsDb: A High-Resolution UAV Dataset for Detection and
+Segmentation in Agricultural Computer Vision, Mendeley Data, v3, 2024.
+\url{https://doi.org/10.17632/xym8rd2srf.3}.
+
+\bibitem{torch} A. Paszke et al., PyTorch: An imperative style,
+high-performance deep learning library, Advances in Neural
+Information Processing Systems, 2019.
+\bibitem{onnx} ONNX Runtime, documentation.
+\url{https://onnxruntime.ai/docs/}.
+\bibitem{page} E. S. Page, Continuous inspection schemes,
+Biometrika 41 (1954) 100--115.
+\url{https://doi.org/10.1093/biomet/41.1-2.100}.
+\bibitem{breiman} F. T. Liu, K. M. Ting, Z.-H. Zhou,
+Isolation forest, Proceedings of the IEEE International
+Conference on Data Mining, 2008.
+\url{https://doi.org/10.1109/ICDM.2008.17}.
+\bibitem{repo} I. Mouzaria, Y. Msitta, OLV6 source code and
+local experiment artifacts. \url{https://github.com/Imrane26/OLV6_SMART}.
+\end{thebibliography}
+\end{document}
